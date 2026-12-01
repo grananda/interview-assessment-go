@@ -27,8 +27,10 @@ func (c *PriceCache) Set(sku string, price int) {
 
 // Get returns the price of a product and whether it is in the cache.
 func (c *PriceCache) Get(sku string) (int, bool) {
-	// TODO: complete this method.
-	return 0, false
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	price, ok := c.prices[sku]
+	return price, ok
 }
 
 type FetchFunc func(ctx context.Context, sku string) (int, error)
