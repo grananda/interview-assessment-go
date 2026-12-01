@@ -1,6 +1,6 @@
 # Entrevista técnica: Golang Senior/Expert (+5 años)
 
-> Documento del entrevistador: contiene las respuestas. Al candidato solo se le enseña `candidato/main.go`.
+> Documento del entrevistador: contiene las respuestas. Al candidato solo se le enseña `candidato/main.go` **de la rama `main`**.
 
 | Bloque | Duración | Contenido |
 |---|---|---|
@@ -111,7 +111,7 @@ no saberlas no penaliza.
 
 ## Bloque 2. Lectura de código (10-13 min)
 
-Enseña [`candidato/main.go`](candidato/main.go) y dale 1-2 minutos para leerlo **sin ejecutarlo**. Dile que `Get` está
+Enseña `candidato/main.go` **de la rama `main`** (en `solucion` ya está resuelto) y dale 1-2 minutos para leerlo **sin ejecutarlo**. Dile que `Get` está
 incompleto y que lo verá después. Puedes empezar así:
 
 > «Este programa carga precios de productos en una caché. Céntrate en `LoadPrices` y explícame, paso a paso, qué hace.»
@@ -161,7 +161,7 @@ goroutines activas, **normalmente no avisaría**: esa llamada se quedaría bloqu
 
 **Repregunta: ¿cómo lo arreglarías?** Basta con que lo explique:
 
-- **Lo más sencillo:** cambiar `return` por `continue`. Los workers siguen con los demás productos, y la función
+- **Lo más sencillo (aplicado y comentado en la rama `solucion`):** cambiar `return` por `continue`. Los workers siguen con los demás productos, y la función
   devuelve el primer error guardado. El buffer de `len(skus)` pasa a ser necesario: con uno menor, podría haber otro
   bloqueo.
 - **Para parar al primer error:** crear un contexto cancelable, pasarlo a `fetch`, cancelarlo cuando haya un error y
